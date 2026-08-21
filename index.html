@@ -1,0 +1,442 @@
+<title>Fantasy QA Playbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg-0: #f8f9fc;
+    --bg-1: #ffffff;
+    --bg-2: #f3f4f6;
+    --bg-3: #e5e7eb;
+    --text-primary: #1f2937;
+    --text-secondary: #52525b;
+    --text-tertiary: #6b7280;
+    --border-subtle: #eef0f3;
+    --border-default: #e2e4e9;
+    --brand-primary: #06b6d4;
+    --brand-secondary: #8b5cf6;
+    --success: #0d9668;
+    --success-bg: #ecfdf5;
+    --success-border: #a7f3d0;
+    --warning: #b45309;
+    --warning-bg: #fffbeb;
+    --warning-border: #fde68a;
+    --danger: #c2410c;
+    --danger-bg: #fff7ed;
+    --danger-border: #fed7aa;
+    --font-display: 'M PLUS 1p', Arial, Helvetica, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg-0: #0a0a13;
+      --bg-1: #131320;
+      --bg-2: #1c1c2e;
+      --bg-3: #27273d;
+      --text-primary: #f5f5fa;
+      --text-secondary: #a3a3bf;
+      --text-tertiary: #6e6e8f;
+      --border-subtle: #2a2a42;
+      --border-default: #35354f;
+      --brand-primary: #22d3ee;
+      --brand-secondary: #a78bfa;
+      --success: #34d399;
+      --success-bg: #0d2a20;
+      --success-border: #145c3f;
+      --warning: #fbbf24;
+      --warning-bg: #2c2408;
+      --warning-border: #5c4a10;
+      --danger: #fb923c;
+      --danger-bg: #2c1608;
+      --danger-border: #5c2f10;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg-0: #0a0a13;
+    --bg-1: #131320;
+    --bg-2: #1c1c2e;
+    --bg-3: #27273d;
+    --text-primary: #f5f5fa;
+    --text-secondary: #a3a3bf;
+    --text-tertiary: #6e6e8f;
+    --border-subtle: #2a2a42;
+    --border-default: #35354f;
+    --brand-primary: #22d3ee;
+    --brand-secondary: #a78bfa;
+    --success: #34d399;
+    --success-bg: #0d2a20;
+    --success-border: #145c3f;
+    --warning: #fbbf24;
+    --warning-bg: #2c2408;
+    --warning-border: #5c4a10;
+    --danger: #fb923c;
+    --danger-bg: #2c1608;
+    --danger-border: #5c2f10;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg-0);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 20px 96px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  section a, .entry a { color: var(--brand-primary); }
+
+  header.top {
+    padding: 40px 0 28px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-secondary);
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    color: var(--text-secondary);
+    font-size: 15.5px;
+    max-width: 62ch;
+    margin: 0 0 20px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+  .meta-row strong { color: var(--text-secondary); font-weight: 500; }
+  .meta-row a { color: var(--brand-primary); text-decoration: none; }
+  .meta-row a:hover { text-decoration: underline; }
+
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 40px;
+  }
+  nav.toc a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-2);
+    border: 1px solid var(--border-default);
+    border-radius: 999px;
+    padding: 6px 14px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  nav.toc a:hover { border-color: var(--brand-primary); color: var(--text-primary); }
+
+  section.flow {
+    margin: 0 0 20px;
+    padding: 26px 28px;
+    background: var(--bg-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    scroll-margin-top: 16px;
+  }
+  .flow-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .flow-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--brand-primary);
+    background: var(--bg-2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    flex-shrink: 0;
+  }
+  h2 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .flow-desc {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .entry {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    margin: 0 0 16px;
+    padding: 8px 12px;
+    background: var(--bg-2);
+    border-radius: 8px;
+  }
+  .entry b { color: var(--text-secondary); font-weight: 500; }
+
+  ol.steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+  }
+  ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 16px 34px;
+    margin: 0 0 2px;
+    border-left: 2px solid var(--border-subtle);
+  }
+  ol.steps > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+  ol.steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: -13px;
+    top: -1px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  ol.steps > li > .check { color: var(--text-secondary); }
+  ol.steps ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+  }
+  ol.steps ul li { margin-bottom: 4px; }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--bg-3);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--text-primary);
+  }
+
+  .callout {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-default);
+    margin: 18px 0 0;
+    font-size: 13.5px;
+  }
+  .callout .icon { flex-shrink: 0; font-size: 16px; line-height: 1.4; }
+  .callout p { margin: 0; color: var(--text-secondary); }
+  .callout p + p { margin-top: 6px; }
+  .callout p a { color: var(--brand-primary); }
+  .callout.warn { background: var(--warning-bg); border-color: var(--warning-border); }
+  .callout.warn .icon { color: var(--warning); }
+  .callout.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+  .callout.danger .icon { color: var(--danger); }
+  .callout.ok { background: var(--success-bg); border-color: var(--success-border); }
+  .callout.ok .icon { color: var(--success); }
+
+  .skip-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 4px;
+  }
+  .skip-table td {
+    padding: 10px 0;
+    border-top: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+  .skip-table td:first-child {
+    width: 38%;
+    font-weight: 500;
+    color: var(--text-primary);
+    padding-right: 16px;
+  }
+  .skip-table td:last-child { color: var(--text-secondary); }
+
+  footer.end {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 13px;
+    color: var(--text-tertiary);
+    text-align: center;
+  }
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Gymcord Fantasy &middot; Internal QA</p>
+  <h1>Fantasy QA Playbook</h1>
+  <p class="lede">Eight flows to work through in the fantasy web app, in the order that makes each one easiest to reach. Follow the steps, and flag anything that doesn't match what's described.</p>
+  <div class="meta-row">
+    <span><strong>Test here:</strong> <a href="https://gymcorddiscord.github.io/gymcord-fantasy-web-app/prototype/lineups/">gymcorddiscord.github.io/&hellip;/prototype/lineups</a></span>
+    <span><strong>Sign in:</strong> your own Discord account</span>
+    <span><strong>Verified:</strong> 2026-08-21</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#signin">1. Sign in</a>
+  <a href="#create">2. Create a League</a>
+  <a href="#join">3. Join a League</a>
+  <a href="#roster">4. Build Your Roster</a>
+  <a href="#lineups">5. Weekly Lineups</a>
+  <a href="#manage">6. Manage Your League</a>
+  <a href="#catalog">7. Gymnasts Catalog</a>
+  <a href="#skip">8. Don't test yet</a>
+  <a href="#feedback">Reporting bugs</a>
+</nav>
+
+<div class="callout ok" style="margin: -12px 0 32px;">
+  <span class="icon">&#128172;</span>
+  <p>As you go: log every bug, confusing moment, or feature idea through the feedback button (bottom-right of every page), or message Christa on Discord if you can't. See <a href="#feedback">Reporting what you find</a>.</p>
+</div>
+
+<section class="flow" id="signin">
+  <div class="flow-head"><span class="flow-num">01</span><h2>Sign in for the first time</h2></div>
+  <p class="flow-desc">Discord is the only way in: there's no email or password anywhere in the app.</p>
+  <ol class="steps">
+    <li>Open the prototype link above. From the landing page, click <b>Create an account</b> or <b>Log In</b>. Both lead to the same next screen.</li>
+    <li>Click <b>Continue with Discord</b> and authorize the app.</li>
+    <li>See where you land. A brand-new account gets auto-joined into a shared <b>QA Sandbox League</b> and dropped straight onto its Lineups page with a randomly generated team name and colors. That's expected, not a bug.</li>
+  </ol>
+  <div class="callout ok">
+    <span class="icon">&#9432;</span>
+    <p>If you land on a page called <b>Home</b> instead of a Lineups matrix, the sandbox auto-join didn't fire. Note that down, but keep testing: you can still reach every flow below from Home's <b>Join a League</b> / <b>Create a League</b> buttons.</p>
+  </div>
+</section>
+
+<section class="flow" id="create">
+  <div class="flow-head"><span class="flow-num">02</span><h2>Create a League</h2></div>
+  <p class="flow-desc">Four steps. Open it from the league switcher next to the logo (top left) &rarr; <b>Create a League</b>, or the same button on Home.</p>
+  <ol class="steps">
+    <li><b>League Details:</b> enter a league name, pick one of the 27 league icons, toggle whether you (the host) are playing, and if so enter a team name. Theme text is optional. <b>Next</b> should stay disabled until the required fields are filled.
+      <ul><li>Check: does the icon you picked actually show up later, or does the league end up with no icon/colors set for your team?</li></ul>
+    </li>
+    <li><b>League Rules:</b> try a preset (<code>Standard</code>, <code>Hardcore</code>, <code>Florida</code>, <code>Deep</code>), then drag the roster size / "up" / "count" sliders manually.
+      <ul><li>Check: does picking a preset highlight it, and does moving any slider afterward un-highlight it? Does raising/lowering roster size clamp the other two sliders sensibly?</li></ul>
+    </li>
+    <li><b>Draft Settings:</b> toggle between <code>Previously Drafted</code> and <code>Autodraft</code>. For Autodraft, try each order option (Snake/Rotating/Fixed) and the start-time picker.</li>
+    <li><b>Trade Settings:</b> toggle <code>No Trades</code> vs <code>Waiver Wire</code>. For Waiver Wire, try the injury-trade toggles and the waiver day/priority options.</li>
+    <li>Click <b>Create League</b>. Confirm you see a confetti moment, a success screen with a copyable invite link and invite code, and a summary of what you configured.</li>
+    <li>From that success screen, try both <b>Build Your Roster</b> and <b>Done</b> (on separate leagues if you want to test both) and confirm your new league now shows up in the league switcher.</li>
+  </ol>
+</section>
+
+<section class="flow" id="join">
+  <div class="flow-head"><span class="flow-num">03</span><h2>Join a League</h2></div>
+  <p class="flow-desc">Use a dedicated test league so you're not joining the same shared sandbox everyone else lands in by default.</p>
+  <div class="entry"><b>Test codes:</b> <code>QATEST1</code> through <code>QATEST10</code>, ten empty leagues set aside for this. Pick one nobody else is using yet.</div>
+  <ol class="steps">
+    <li>Open <b>Join a League</b> from the league switcher, and paste in one of the test codes (or the full invite link, if someone shares one with you; both are accepted).</li>
+    <li>Click <b>Continue</b>. Try an invalid code first and confirm you get a clear error before trying a real one.</li>
+    <li>Check the <b>League Preview</b> screen: team count, scoring format, and trade rules should match what that league was actually configured with.</li>
+    <li>Click <b>Join League</b>, then fill in <b>Team Identity</b>: a team name (30-character limit, check the counter) and exactly two colors from the swatch grid.
+      <ul><li>Check: does picking a third color swap out the oldest pick instead of just doing nothing?</li></ul>
+    </li>
+    <li>Click <b>Confirm and Join</b> and confirm the welcome screen names your new team correctly, then try both <b>Build Your Roster</b> and <b>Go to Dashboard</b>.</li>
+    <li>Try joining the same code a second time and confirm you get an "already in this league" style message instead of a duplicate join.</li>
+  </ol>
+</section>
+
+<section class="flow" id="roster">
+  <div class="flow-head"><span class="flow-num">04</span><h2>Build Your Roster</h2></div>
+  <p class="flow-desc">Reachable from a league's create/join success screen, or the <b>Build Your Roster</b> button on that league's View League page.</p>
+  <ol class="steps">
+    <li>Try <b>Search &amp; Add</b>: type part of a gymnast's name, wait for results, and click <b>Add</b> on a couple of them.</li>
+    <li>Switch to <b>Paste from Clipboard</b>: paste several names, one per line, and click <b>Match Names</b>. You should see each pasted name resolve to one of: matched, ambiguous (pick from a dropdown), unmatched (retry field), or already rostered by someone else in the league.</li>
+    <li>Keep adding until you hit your league's roster size. Confirm a "Maximum roster size reached" banner appears and every <b>Add</b> button disables.</li>
+    <li>Try adding a gymnast who's already on another team's roster in the same league, and confirm she shows as <b>Already Rostered</b> rather than addable.</li>
+  </ol>
+</section>
+
+<section class="flow" id="lineups">
+  <div class="flow-head"><span class="flow-num">05</span><h2>Set Your Weekly Lineups</h2></div>
+  <p class="flow-desc">The core weekly screen: a matrix of your roster against vault/bars/beam/floor.</p>
+  <div class="callout warn">
+    <span class="icon">&#9888;</span>
+    <p>The season shown here is simulated 2027 data for testing, not this week's real meet results. Don't cross-check scores against anything live.</p>
+  </div>
+  <ol class="steps">
+    <li>Check a gymnast's box on an apparatus and confirm the header count (e.g. <code>&#10003; 4/10</code>) updates. Keep checking boxes until that apparatus hits its cap and confirm further boxes on it won't check (unchecking still works).</li>
+    <li>Try the metric dropdown (Average / Median / Most Recent / High / Home / Away / Rolling 3-Meet Avg) and confirm the numbers in every cell change accordingly.</li>
+    <li>Toggle <b>Hide Bye</b> and <b>Hide Injured</b> and confirm rows disappear/reappear correctly.</li>
+    <li>Click a column header (Gymnast, University, or an apparatus) to sort, click again to reverse, and a third time to return to your manual order. Then drag a row by its handle to reorder manually.</li>
+    <li>Use the week dropdown in the header to jump to an earlier, locked week. Confirm a read-only banner appears, every checkbox is disabled, and selected gymnasts are colored to show whether they counted toward that week's total or were dropped.</li>
+    <li>Back on the current week, try <b>Import Last Week</b>, <b>Populate All Future Weeks</b>, and <b>Clear All</b>: each should show a confirmation dialog before it changes anything.</li>
+  </ol>
+</section>
+
+<section class="flow" id="manage">
+  <div class="flow-head"><span class="flow-num">06</span><h2>Manage Your League</h2></div>
+  <p class="flow-desc">The View League page, reached via the <b>Draft</b> tab once you're inside a league.</p>
+  <ol class="steps">
+    <li>In <b>Your Roster</b>, drag a gymnast to reorder her, and remove one with the &times; button.</li>
+    <li>Click the copy-invite-link icon and confirm it shows a "Copied!" confirmation.</li>
+    <li>Open <b>Team Settings</b> (gear icon), change your team name or colors, and click <b>Save Changes</b>.</li>
+    <li>Open the <b>Leave League</b> confirmation in the Danger Zone and read the warning text, but only actually confirm it on a throwaway test league, never on the shared QA Sandbox League or a <code>QATEST#</code> league other testers may still need.</li>
+  </ol>
+</section>
+
+<section class="flow" id="catalog">
+  <div class="flow-head"><span class="flow-num">07</span><h2>Browse the Gymnasts Catalog</h2></div>
+  <p class="flow-desc">A separate research page at <a href="https://gymcorddiscord.github.io/gymcord-fantasy-web-app/prototype/lineups/#/gymnasts"><code>/gymnasts</code></a>, not tied to any one league. This is real 2026 season data, unlike the Lineups matrix.</p>
+  <ol class="steps">
+    <li>Try the name search, and the University / Division filters.</li>
+    <li>Open the <b>Columns</b> menu, toggle a few columns on/off, reload the page, and confirm your column choices were remembered.</li>
+    <li>Click into a gymnast's row and confirm her detail view shows a season average, a per-event trend chart, and a best-event badge.</li>
+  </ol>
+</section>
+
+<section class="flow" id="skip">
+  <div class="flow-head"><span class="flow-num">08</span><h2>Don't test these yet</h2></div>
+  <p class="flow-desc">These are configured in Create League but have no working flow behind them yet. Please don't file bugs for them being "missing."</p>
+  <table class="skip-table">
+    <tr><td>Trades</td><td>Trade rules can be configured, but there's no screen anywhere to propose or accept a trade.</td></tr>
+    <tr><td>Waivers</td><td>Same story: waiver day/priority is just saved config, with no waiver-claim screen.</td></tr>
+    <tr><td>Live/turn-based drafting</td><td>"Autodraft" only records a preferred order and start time; nothing actually runs a draft.</td></tr>
+    <tr><td>Score entry</td><td>Only accessible to admin accounts, via a separate CSV import screen you won't see.</td></tr>
+    <tr><td>"Preseason" label</td><td>The text on the Join League preview always reads "Preseason". It's a placeholder, not a real season-state bug.</td></tr>
+  </table>
+</section>
+
+<section class="flow" id="feedback">
+  <div class="flow-head"><span class="flow-num">&#9998;</span><h2>Reporting what you find</h2></div>
+  <p class="flow-desc">Bug, confusing moment, or an idea for something that should exist: log it as you go, don't wait until the end.</p>
+  <ol class="steps">
+    <li>Use the floating feedback button in the bottom-right corner of every page. It already knows which page you're on, so just describe what happened and what you expected instead.</li>
+    <li>Log all three kinds of things through it: <b>bugs</b> (something broke or looked wrong), <b>issues</b> (something worked but was confusing or clunky), and <b>feature requests</b> (something you wish the app did but doesn't yet).</li>
+  </ol>
+  <div class="callout ok">
+    <span class="icon">&#9432;</span>
+    <p>Can't use the feedback button for some reason (it's not loading, or you're stuck on a screen it doesn't appear on)? Message Christa on Discord instead.</p>
+  </div>
+</section>
+
+<footer class="end">Thanks for testing. Every flow above is fair game to poke at.</footer>
+
+</div>
